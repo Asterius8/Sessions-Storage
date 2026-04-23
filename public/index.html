@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Storage</title>
+</head>
+<body>
+    
+    <h1>Session Storage</h1>
+    <input type="text" id="nombre" placeholder="Escriba su nombre">
+    <button onclick="guardar()"> Guardar </button>
+    <button onclick="mostrar()"> Mostrar </button>
+    <button onclick="borrar()"> Borrar </button>
+
+
+    <h2 id="resultados">  </h2>
+
+    <script>
+
+        function guardar(){
+            const nombre = document.getElementById("nombre").value;
+            sessionStorage.setItem("usuario", nombre);
+            alert("Nombre guardado")
+        }
+
+        function mostrar(){
+            const nombre = sessionStorage.getItem("usuario");
+            document.getElementById("resultados").innerText= nombre ? "Hola " + nombre : "No hay datos";
+        }
+
+        function borrar(){
+            sessionStorage.removeItem("usuario");
+            document.getElementById("resultados").innerHTML = "";
+        }
+
+        if(sessionStorage.getItem("visitas")){
+            let visitas = parseInt(sessionStorage.getItem("visitas")) + 1;
+        }else{
+            sessionStorage.setItem("visitas", 1);
+        }
+
+        console.log("Visitas a la pestaña", sessionStorage.getItem("visitas"));
+
+    </script>
+
+</body>
+</html>
